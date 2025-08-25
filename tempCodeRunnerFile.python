@@ -1,0 +1,35 @@
+import time
+import random
+
+def sender(frames):
+    frame_number = 0
+    while frame_number < len(frames):
+        frame = frames[frame_number]
+        print(f"Sender: Sending Frame {frame_number} -> {frame}")
+        
+        # Simulate sending frame and waiting for ACK
+        ack_received = wait_for_ack(frame_number)
+        
+        if ack_received:
+            print(f"Sender: ACK {frame_number} received. Moving to next frame.\n")
+            frame_number += 1
+        else:
+            print(f"Sender: Timeout! Resending Frame {frame_number}.\n")
+
+def wait_for_ack(frame_number):
+    # Simulate network delay and random packet loss
+    time.sleep(1)  # Simulate delay
+    
+    # Randomly decide if ACK is received or lost (simulate error)
+    ack_lost = random.choice([False, False, False, True])  # 25% chance of ACK loss
+    
+    if ack_lost:
+        print(f"Receiver: ACK {frame_number} lost!")
+        return False
+    else:
+        print(f"Receiver: ACK {frame_number} sent.")
+        return True
+
+if __name__ == "__main__":
+    frames_to_send = ['A', 'B', 'C', 'D']
+    sender(frames_to_send)
